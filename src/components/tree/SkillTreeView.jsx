@@ -3,7 +3,14 @@ import { getDashboardStats } from '../../utils/treeAnalytics';
 import { NodeList } from './NodeList';
 import { PendingNodePanel } from './PendingNodePanel';
 
-export function SkillTreeView({ nodes, entries }) {
+export function SkillTreeView({
+  entries,
+  nodes,
+  onAcceptPendingNode,
+  onRememberPreference,
+  preferenceStatus,
+  preferenceTargets,
+}) {
   const { activeNodes, dormantNodes, nodeStats, pendingNodes, totals } = getDashboardStats(nodes, entries);
   const systemNodes = nodeStats.filter((node) => node.level === 1);
 
@@ -45,7 +52,13 @@ export function SkillTreeView({ nodes, entries }) {
           <NodeList nodes={activeNodes} emptyText="暂无活跃节点。写入日志后会在这里生成结构。" />
         </section>
 
-        <PendingNodePanel nodes={pendingNodes} />
+        <PendingNodePanel
+          nodes={pendingNodes}
+          onAccept={onAcceptPendingNode}
+          onRemember={onRememberPreference}
+          preferenceStatus={preferenceStatus}
+          targetNodes={preferenceTargets}
+        />
 
         <section className="workspace-panel">
           <div className="section-heading">

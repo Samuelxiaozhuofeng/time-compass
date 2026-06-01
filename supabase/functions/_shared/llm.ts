@@ -14,10 +14,11 @@ export const SYSTEM_PROMPT = `
 只输出 JSON，不输出 Markdown。
 `.trim();
 
-export function buildAnalyzePrompt(rawText: string): string {
+export function buildAnalyzePrompt(rawText: string, preferences: string[] = []): string {
   return JSON.stringify({
     task: 'analyze_time_compass_log',
     raw_text: rawText,
+    classification_preferences: preferences,
     output_shape: {
       activities: [
         {

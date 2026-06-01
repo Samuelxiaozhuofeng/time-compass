@@ -16,7 +16,7 @@ export function saveData(data) {
 }
 
 function getDefaultData() {
-  return { nodes: DEFAULT_NODES, entries: {} };
+  return { nodes: DEFAULT_NODES, entries: {}, preferences: [] };
 }
 
 function normalizeData(data) {
@@ -26,6 +26,7 @@ function normalizeData(data) {
     ...data,
     entries,
     nodes: mergeSystemNodes(nodes),
+    preferences: data.preferences || [],
   };
 }
 

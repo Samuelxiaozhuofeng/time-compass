@@ -22,6 +22,10 @@ export function Dashboard({
   analyzing,
   analysisError,
   lastAnalysis,
+  onAcceptPendingNode,
+  onRememberPreference,
+  preferenceStatus,
+  preferenceTargets,
 }) {
   return (
     <>
@@ -60,7 +64,13 @@ export function Dashboard({
       <div className="dashboard-grid">
         <NodeSummaryPanel stats={stats} />
         <PiePanel pieData={pieData} />
-        <PendingNodePanel nodes={stats.pendingNodes} />
+        <PendingNodePanel
+          nodes={stats.pendingNodes}
+          onAccept={onAcceptPendingNode}
+          onRemember={onRememberPreference}
+          preferenceStatus={preferenceStatus}
+          targetNodes={preferenceTargets}
+        />
 
         <section className="workspace-panel">
           <div className="section-heading">

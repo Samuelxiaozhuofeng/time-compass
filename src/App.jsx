@@ -7,6 +7,7 @@ import { ReportView } from './components/reports/ReportView';
 import { SettingsView } from './components/settings/SettingsView';
 import { SkillTreeView } from './components/tree/SkillTreeView';
 import { useAuthSession } from './hooks/useAuthSession';
+import { useCategoryPreferences } from './hooks/useCategoryPreferences';
 import { useJournalAnalysis } from './hooks/useJournalAnalysis';
 import { loadData, saveData } from './services/storage';
 import { isSupabaseConfigured } from './services/supabaseClient';
@@ -36,6 +37,12 @@ export default function App() {
     () => getTimeStructure(data.nodes, data.entries),
     [data.nodes, data.entries],
   );
+  const {
+    acceptNode,
+    preferenceStatus,
+    preferenceTargets,
+    rememberPreference,
+  } = useCategoryPreferences({ data, persist, session });
 
   if (!sessionReady) {
     return <main className="auth-shell">载入中...</main>;
@@ -59,6 +66,10 @@ export default function App() {
             analyzing={analyzing}
             analysisError={analysisError}
             lastAnalysis={lastAnalysis}
+            onAcceptPendingNode={acceptNode}
+            onRememberPreference={rememberPreference}
+            preferenceStatus={preferenceStatus}
+            preferenceTargets={preferenceTargets}
           />
         )}
         {view === 'journal' && (
@@ -73,7 +84,14 @@ export default function App() {
           />
         )}
         {view === 'tree' && (
-          <SkillTreeView nodes={data.nodes} entries={data.entries} />
+          <SkillTreeView
+            entries={data.entries}
+            nodes={data.nodes}
+            onAcceptPendingNode={acceptNode}
+            onRememberPreference={rememberPreference}
+            preferenceStatus={preferenceStatus}
+            preferenceTargets={preferenceTargets}
+          />
         )}
         {view === 'report' && (
           <ReportView entries={data.entries} nodes={data.nodes} />

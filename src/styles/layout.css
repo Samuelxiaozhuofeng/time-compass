@@ -18,7 +18,7 @@
   padding: 0 20px 24px;
   font-size: 18px;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   color: var(--text-primary);
 }
 
@@ -55,7 +55,7 @@
 .main-header h1 {
   font-size: 24px;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
 }
 
 .main-header p {
@@ -105,6 +105,20 @@
 
   .quick-journal .btn {
     width: 100%;
+  }
+
+  .pending-item {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .preference-editor {
+    grid-template-columns: 1fr;
+    width: 100%;
+  }
+
+  .preference-editor .pending-actions {
+    justify-content: stretch;
   }
 
   .report-summary {

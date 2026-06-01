@@ -59,5 +59,5 @@ async function runAnalysis({ data, journalText, session }) {
     return analyzeLog(journalText);
   }
 
-  return mockAnalyze(journalText, data.nodes);
+  return mockAnalyze(journalText, data.preferences);
 }

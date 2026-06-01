@@ -75,3 +75,14 @@ export const LEGACY_LINE_NODE_MAP = {
     tags: ['阅读', '笔记', '概念'],
   },
 };
+
+export const KNOWN_CATEGORY_TARGETS = Object.entries(LEGACY_LINE_NODE_MAP).map(([id, node]) => ({
+  id,
+  name: node.name,
+  parentId: node.parentId,
+  path: node.path,
+  color: node.color,
+  level: node.path.length,
+  status: 'active',
+  tags: node.tags,
+}));

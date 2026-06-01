@@ -67,6 +67,7 @@ Deno.serve(async (request) => {
     }
 
     const apiKey = await decryptText(settings.api_key_encrypted, encryptionSecret);
+    const preferences = await getCategoryPreferences(supabase, userId);
     const llmResponse = await fetch(`${settings.api_base_url}/chat/completions`, {
       method: 'POST',
       headers: {
@@ -79,7 +80,7 @@ Deno.serve(async (request) => {
         model: settings.model,
         messages: [
           { role: 'system', content: SYSTEM_PROMPT },
-          { role: 'user', content: buildAnalyzePrompt(rawText) },
+          { role: 'user', content: buildAnalyzePrompt(rawText, preferences) },
         ],
         temperature: 0.1,
         response_format: { type: 'json_object' },
@@ -128,6 +129,21 @@ async function markLogFailed(supabase: ReturnType<typeof createClient>, logEntry
       analysis_error: message,
     })
     .eq('id', logEntryId);
+}
+
+async function getCategoryPreferences(supabase: ReturnType<typeof createClient>, userId: string) {
+  const { data, error } = await supabase
+    .from('category_preferences')
+    .select('pattern')
+    .eq('user_id', userId)
+    .order('created_at', { ascending: false })
+    .limit(20);
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  return data.map((item) => item.pattern);
 }
 
 function normalizeActivities(parsed: unknown) {

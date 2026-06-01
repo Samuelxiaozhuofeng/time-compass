@@ -50,6 +50,7 @@ export function getNodeActivityStats(nodes, entries) {
           level: 2,
           status: getActivityStatus(activity),
           color: activity.color,
+          path: activity.nodePath || activity.primaryCategoryPath,
           totalMinutes: 0,
           totalExp: 0,
           lastActivityAt: null,
@@ -63,6 +64,7 @@ export function getNodeActivityStats(nodes, entries) {
         activity.tags?.forEach((tag) => current.tags.add(tag));
         stats.set(nodeId, {
           ...current,
+          path: current.path || activity.nodePath || activity.primaryCategoryPath,
           status: current.status === 'system' ? 'system' : getActivityStatus(activity),
           totalMinutes: current.totalMinutes + minutes,
           totalExp: current.totalExp + exp,

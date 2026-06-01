@@ -1,4 +1,6 @@
 import { LEGACY_LINE_NODE_MAP } from '../constants/defaultNodes';
+import { calculateExp } from '../utils/exp';
+import { findPreferenceMatch } from '../utils/categoryPreferences';
 
 function escapeRegExp(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '');
@@ -45,9 +47,9 @@ function buildInsight(classified) {
   return null;
 }
 
-export function mockAnalyze(text) {
+export function mockAnalyze(text, preferences = []) {
   const lower = text.toLowerCase();
-  const classified = [];
+  const classified = getPreferenceClassifications(text, preferences);
   const patterns = {
     'jp-input': [/海贼王|动漫|动画|日语.*看|日语.*听|日语.*读|nhk|日语播客|日语anki|日语.*复习/i, 25],
     'jp-output': [/日语.*说|日语.*写|日语.*口语|影子跟读|日语日记|日语.*录音/i, 20],
@@ -68,6 +70,8 @@ export function mockAnalyze(text) {
       continue;
     }
 
+    const minutes = extractMinutes(text, node.name, defaultMinutes);
+
     classified.push({
       lineId,
       lineName: node.name,
@@ -76,9 +80,10 @@ export function mockAnalyze(text) {
       nodePath: node.path,
       nodeStatus: 'active',
       color: node.color,
-      minutes: extractMinutes(text, node.name, defaultMinutes),
+      minutes,
       minutesEstimationType: 'inferred',
       quality: 'normal',
+      expAwarded: calculateExp(minutes),
       tags: node.tags.slice(0, 2),
       confidence: 0.62,
     });
@@ -88,4 +93,27 @@ export function mockAnalyze(text) {
     classified,
     insight: buildInsight(classified),
   };
+}
+
+function getPreferenceClassifications(text, preferences) {
+  const preference = findPreferenceMatch(text, preferences);
+  if (!preference) {
+    return [];
+  }
+
+  return [{
+    lineId: preference.targetNodeId,
+    lineName: preference.targetName,
+    nodeId: preference.targetNodeId,
+    nodeName: preference.targetName,
+    nodePath: preference.targetPath,
+    nodeStatus: 'active',
+    color: preference.targetColor,
+    minutes: 25,
+    minutesEstimationType: 'inferred',
+    quality: 'normal',
+    expAwarded: calculateExp(25),
+    tags: ['偏好规则'],
+    confidence: 0.78,
+  }];
 }
