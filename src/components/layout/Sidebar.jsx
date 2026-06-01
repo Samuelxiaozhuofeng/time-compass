@@ -1,9 +1,9 @@
-import { BarChart3, BookOpen, Compass, Layers, Settings } from 'lucide-react';
+import { BarChart3, BookOpen, GitBranch, LayoutDashboard, Settings } from 'lucide-react';
 
 const NAV_ITEMS = [
-  { id: 'dashboard', icon: Compass, label: '罗盘' },
+  { id: 'dashboard', icon: LayoutDashboard, label: '工作台' },
   { id: 'journal', icon: BookOpen, label: '日志' },
-  { id: 'lines', icon: Layers, label: '能力线' },
+  { id: 'tree', icon: GitBranch, label: '技能树' },
   { id: 'report', icon: BarChart3, label: '周报' },
   { id: 'settings', icon: Settings, label: '设置' },
 ];
@@ -25,7 +25,7 @@ export function Sidebar({ view, onNavigate }) {
           </button>
         ))}
       </nav>
-      <div className="sidebar-footer">v0.1 · 本地原型</div>
+      <div className="sidebar-footer">v0.2 · 结构映射</div>
     </aside>
   );
 }

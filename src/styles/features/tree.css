@@ -1,0 +1,226 @@
+.workspace-panel {
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.section-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+}
+
+.eyebrow {
+  margin-bottom: 6px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.count-pill {
+  min-width: 28px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px 9px;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-align: center;
+}
+
+.node-list,
+.pending-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.node-row,
+.pending-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid var(--border);
+  padding: 12px 0 4px;
+}
+
+.node-row:first-child,
+.pending-item:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.node-row-main {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 10px;
+}
+
+.node-color {
+  width: 9px;
+  height: 32px;
+  flex: 0 0 auto;
+  border-radius: 999px;
+}
+
+.node-row-title {
+  font-weight: 650;
+}
+
+.node-row-meta,
+.muted-line,
+.pending-item p {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.status-badge {
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px 8px;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.status-badge.active {
+  border-color: color-mix(in srgb, var(--green) 45%, var(--border));
+  color: var(--green);
+}
+
+.status-badge.pending {
+  border-color: color-mix(in srgb, var(--yellow) 45%, var(--border));
+  color: var(--yellow);
+}
+
+.status-badge.dormant {
+  color: var(--text-muted);
+}
+
+.pending-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 6px;
+}
+
+.icon-btn {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+.tree-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 28px;
+  align-items: center;
+  min-height: 260px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 24px;
+  padding: 26px 0;
+}
+
+.tree-hero h2 {
+  font-size: clamp(32px, 5vw, 66px);
+  line-height: 0.95;
+  margin-bottom: 12px;
+}
+
+.tree-hero p:last-child {
+  max-width: 440px;
+  color: var(--text-secondary);
+}
+
+.tree-orbit {
+  position: relative;
+  aspect-ratio: 1;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+}
+
+.tree-orbit::before,
+.tree-orbit::after {
+  position: absolute;
+  content: '';
+  inset: 18%;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+}
+
+.tree-orbit::after {
+  inset: 36%;
+}
+
+.tree-orbit-node {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--node-color) 52%, var(--border));
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-size: 13px;
+}
+
+.tree-orbit-node::before {
+  position: absolute;
+  content: '';
+  inset: -5px;
+  border: 1px solid color-mix(in srgb, var(--node-color) 38%, transparent);
+  border-radius: inherit;
+}
+
+.tree-orbit-node.node-0 {
+  top: 10%;
+  left: 42%;
+}
+
+.tree-orbit-node.node-1 {
+  top: 42%;
+  right: 5%;
+}
+
+.tree-orbit-node.node-2 {
+  bottom: 8%;
+  left: 42%;
+}
+
+.tree-orbit-node.node-3 {
+  top: 42%;
+  left: 5%;
+}
+
+.tree-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}

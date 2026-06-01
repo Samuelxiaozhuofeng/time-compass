@@ -7,8 +7,9 @@ export function JournalView({ entries, journalText, setJournalText, onSubmit, an
   return (
     <>
       <header className="main-header">
+        <p className="eyebrow">Journal</p>
         <h1>日志流</h1>
-        <p>用自然语言记录，AI自动分类整理</p>
+        <p>自然语言输入会被解析为原子活动、主分类和标签。</p>
       </header>
 
       <JournalInput
@@ -16,7 +17,7 @@ export function JournalView({ entries, journalText, setJournalText, onSubmit, an
         onChange={setJournalText}
         onSubmit={onSubmit}
         analyzing={analyzing}
-        placeholder="今天发生了什么？描述你做了什么、想了什么、学了什么..."
+        placeholder="今天实际做了什么？写事实即可，不需要写计划。"
         rows={3}
         className="journal-page-input"
       />

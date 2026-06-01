@@ -45,12 +45,13 @@ export function SettingsView() {
   return (
     <>
       <header className="main-header">
+        <p className="eyebrow">Settings</p>
         <h1>设置</h1>
-        <p>连接 Supabase，并配置 OpenAI 兼容模型</p>
+        <p>配置 OpenAI 兼容模型。API Key 只提交给 Edge Function。</p>
       </header>
 
       <div className="settings-grid">
-        <section className="settings-panel">
+        <section className="workspace-panel settings-panel">
           <div className="panel-title">Supabase</div>
           <div className="status-row">
             <span className={`status-dot ${isSupabaseConfigured ? 'ready' : 'pending'}`} />
@@ -61,7 +62,7 @@ export function SettingsView() {
           </p>
         </section>
 
-        <section className="settings-panel">
+        <section className="workspace-panel settings-panel">
           <div className="panel-title">模型配置</div>
           <form className="settings-form" onSubmit={handleSave}>
             <label>

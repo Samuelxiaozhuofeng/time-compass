@@ -1,13 +1,8 @@
-import { Compass } from 'lucide-react';
+import { GitBranch, Moon, Sparkles } from 'lucide-react';
 import {
   Cell,
   Pie,
   PieChart,
-  PolarAngleAxis,
-  PolarGrid,
-  PolarRadiusAxis,
-  Radar,
-  RadarChart,
   ResponsiveContainer,
   Tooltip,
 } from 'recharts';
@@ -15,9 +10,11 @@ import { AnalysisResult } from '../journal/AnalysisResult';
 import { JournalInput } from '../journal/JournalInput';
 import { ErrorNotice } from '../shared/ErrorNotice';
 import { EmptyState } from '../shared/EmptyState';
+import { NodeList } from '../tree/NodeList';
+import { PendingNodePanel } from '../tree/PendingNodePanel';
 
 export function Dashboard({
-  radarData,
+  stats,
   pieData,
   journalText,
   setJournalText,
@@ -29,97 +26,120 @@ export function Dashboard({
   return (
     <>
       <header className="main-header">
-        <h1>能力线罗盘</h1>
-        <p>过去7天各能力线的投入密度</p>
+        <p className="eyebrow">TimeCompass</p>
+        <h1>工作台</h1>
+        <p>记录已经发生的行为，观察它们如何映射到技能树。</p>
       </header>
 
-      <div className="dashboard-grid">
-        <RadarPanel radarData={radarData} />
-        <PiePanel pieData={pieData} />
-
-        <div className="dashboard-panel full">
-          <div className="panel-title">快速记录</div>
-          <JournalInput
-            value={journalText}
-            onChange={setJournalText}
-            onSubmit={onSubmit}
-            analyzing={analyzing}
-            placeholder="今天做了什么？比如：教了6个小时课，课间看了15分钟海贼王，晚上读了半小时哲学..."
-            submitOnEnter
-          />
-
-          <ErrorNotice message={analysisError} />
-
-          {lastAnalysis && (
-            <AnalysisResult result={lastAnalysis} />
-          )}
+      <section className="dashboard-hero">
+        <div className="dashboard-hero-copy">
+          <p className="eyebrow">Today</p>
+          <h2>写一条真实发生的记录。</h2>
+          <p>系统只拆解事实：主分类、标签、时间和经验值。</p>
         </div>
+        <JournalInput
+          value={journalText}
+          onChange={setJournalText}
+          onSubmit={onSubmit}
+          analyzing={analyzing}
+          placeholder="例如：教了6小时雅思阅读课，课间15分钟日语听力，晚上30分钟西语语法。"
+          submitOnEnter
+        />
+      </section>
+
+      <ErrorNotice message={analysisError} />
+      {lastAnalysis && <AnalysisResult result={lastAnalysis} />}
+
+      <div className="metrics-strip">
+        <Metric value={stats.totals.nodes} label="活跃节点" />
+        <Metric value={`${Math.round(stats.totals.minutes)} min`} label="已记录时间" accent />
+        <Metric value={Math.round(stats.totals.exp)} label="累计 EXP" />
+        <Metric value={stats.totals.pending} label="待确认" />
+      </div>
+
+      <div className="dashboard-grid">
+        <NodeSummaryPanel stats={stats} />
+        <PiePanel pieData={pieData} />
+        <PendingNodePanel nodes={stats.pendingNodes} />
+
+        <section className="workspace-panel">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">Dormant</p>
+              <h2><Moon size={18} /> 休眠节点</h2>
+            </div>
+          </div>
+          <NodeList nodes={stats.dormantNodes.slice(0, 4)} emptyText="暂时没有休眠节点。" />
+        </section>
       </div>
     </>
   );
 }
 
-function RadarPanel({ radarData }) {
+function Metric({ value, label, accent = false }) {
   return (
-    <div className="dashboard-panel">
-      <div className="panel-title">投入密度 · 7天</div>
-      <div className="chart-container">
-        {radarData.some((item) => item.minutes > 0) ? (
-          <ResponsiveContainer width="100%" height={280}>
-            <RadarChart data={radarData}>
-              <PolarGrid stroke="#2a2a2a" />
-              <PolarAngleAxis dataKey="line" tick={{ fill: '#888', fontSize: 11 }} />
-              <PolarRadiusAxis tick={false} axisLine={false} />
-              <Radar
-                name="投入分钟"
-                dataKey="minutes"
-                stroke="#0057FF"
-                fill="#0057FF"
-                fillOpacity={0.15}
-                strokeWidth={1.5}
-              />
-            </RadarChart>
-          </ResponsiveContainer>
-        ) : (
-          <EmptyState icon={Compass} title="还没有数据" desc="先写一条日志，AI会帮你分析归类" />
-        )}
-      </div>
+    <div className={`metric ${accent ? 'accent' : ''}`}>
+      <strong>{value}</strong>
+      <span>{label}</span>
     </div>
+  );
+}
+
+function NodeSummaryPanel({ stats }) {
+  return (
+    <section className="workspace-panel">
+      <div className="section-heading">
+        <div>
+          <p className="eyebrow">Active</p>
+          <h2><GitBranch size={18} /> 技能树摘要</h2>
+        </div>
+      </div>
+      <NodeList nodes={stats.activeNodes.slice(0, 5)} emptyText="还没有活跃节点。先写一条日志。" />
+    </section>
   );
 }
 
 function PiePanel({ pieData }) {
   return (
-    <div className="dashboard-panel">
-      <div className="panel-title">时间结构 · 7天</div>
-      <div className="chart-container">
-        <ResponsiveContainer width="100%" height={280}>
-          <PieChart>
-            <Pie
-              data={pieData}
-              cx="50%"
-              cy="50%"
-              innerRadius={60}
-              outerRadius={100}
-              paddingAngle={3}
-              dataKey="value"
-            >
-              {pieData.map((entry) => (
-                <Cell key={entry.name} fill={entry.color} />
-              ))}
-            </Pie>
-            <Tooltip
-              contentStyle={{
-                background: '#161616',
-                border: '1px solid #2a2a2a',
-                borderRadius: '6px',
-                fontSize: '12px',
-              }}
-              formatter={(value) => [`${Math.round(value / 60)}h`, '']}
-            />
-          </PieChart>
-        </ResponsiveContainer>
+    <section className="workspace-panel">
+      <div className="section-heading">
+        <div>
+          <p className="eyebrow">7 Days</p>
+          <h2><Sparkles size={18} /> 时间结构</h2>
+        </div>
       </div>
-    </div>
+      <div className="chart-container">
+        {pieData.length > 0 ? (
+          <ResponsiveContainer width="100%" height={280}>
+            <PieChart>
+              <Pie
+                data={pieData}
+                cx="50%"
+                cy="50%"
+                innerRadius={62}
+                outerRadius={104}
+                paddingAngle={3}
+                dataKey="value"
+              >
+                {pieData.map((entry) => (
+                  <Cell key={entry.name} fill={entry.color} />
+                ))}
+              </Pie>
+              <Tooltip
+                contentStyle={{
+                  background: '#161616',
+                  border: '1px solid #2a2a2a',
+                  borderRadius: '6px',
+                  fontSize: '12px',
+                }}
+                formatter={(value) => [`${Math.round(value)} min`, '']}
+              />
+            </PieChart>
+          </ResponsiveContainer>
+        ) : (
+          <EmptyState icon={GitBranch} title="还没有结构" desc="写入日志后会显示一级域分布" />
+        )}
+      </div>
+    </section>
   );
 }

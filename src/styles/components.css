@@ -37,13 +37,6 @@
   opacity: 1;
 }
 
-.dashboard-panel {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 24px;
-}
-
 .panel-title {
   font-size: 13px;
   font-weight: 600;
@@ -216,7 +209,6 @@
   line-height: 1.6;
 }
 
-.lines-grid,
 .journal-list {
   display: flex;
   flex-direction: column;
@@ -227,52 +219,10 @@
   gap: 8px;
 }
 
-.line-card,
 .journal-entry {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-}
-
-.line-card {
-  padding: 20px 24px;
-}
-
-.line-card-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 8px;
-}
-
-.line-card-name {
-  font-size: 15px;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.line-card-desc {
-  font-size: 13px;
-  color: var(--text-secondary);
-  margin-bottom: 12px;
-}
-
-.atom-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.atom-chip {
-  font-size: 12px;
-  padding: 4px 10px;
-  border-radius: 4px;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  color: var(--text-secondary);
-  font-family: var(--font-mono);
 }
 
 .journal-page-input {
@@ -345,6 +295,10 @@
 .report-metric {
   flex: 1;
   text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
 }
 
 .report-metric-value {

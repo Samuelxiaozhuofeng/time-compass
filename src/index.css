@@ -2,3 +2,7 @@
 @import './styles/base.css';
 @import './styles/layout.css';
 @import './styles/components.css';
+@import './styles/features/dashboard.css';
+@import './styles/features/journal.css';
+@import './styles/features/tree.css';
+@import './styles/features/report.css';

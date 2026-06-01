@@ -1,7 +1,7 @@
 # TimeCompass · 可执行开发规格
 
-版本：v0.2  
-状态：进入 Phase 2 开发前规格  
+版本：v0.3  
+状态：Phase 2 基础设施已完成，Phase 3/4 产品面建设中  
 目标读者：负责实现 TimeCompass 的开发者 / Agent
 
 ---
@@ -24,22 +24,41 @@ TimeCompass 是一个自生长的 RPG 式生活记录系统。用户只输入自
 
 ## 1. 当前工程基线
 
-### 1.1 已存在项目
+### 1.1 当前项目状态
 
 - 技术栈：React + Vite
-- 当前数据：`localStorage` mock 数据
-- 当前 AI：关键词匹配 mock 分析
-- 当前 UI：暗色瑞士国际主义风格，包含罗盘、日志、能力线、周报四个视图
+- 当前数据：Supabase 已接入；无登录 / 无配置时仍保留 `localStorage` mock 数据
+- 当前 AI：Supabase Edge Function 调用用户配置的 OpenAI 兼容模型；本地模式保留关键词 mock 分析
+- 当前 UI：暗色结构化工作台，包含工作台、日志、技能树、周报、设置五个视图
 
 ### 1.2 已验证状态
 
 - `npm run build`：通过
-- `npm run lint`：失败
-  - `src/App.jsx` 存在未使用 import / 变量
-  - 存在空 `catch`，违反“不吞错”原则
-- `src/App.jsx` 当前约 598 行，已超过单文件目标，需要在下一步开发前拆分
-- `src/index.css` 当前约 525 行，后续应按组件或功能拆分样式
-- 代码引用 `lucide-react` 与 `recharts`，但 `package.json` 未声明它们为正式依赖，需要补齐依赖声明
+- `npm run lint`：通过
+- `src/App.jsx` 已拆分并保持在 120 行以内
+- 样式已从入口 CSS 拆到 `styles/` 与 `styles/features/`
+- `package.json` 已声明 `lucide-react`、`recharts`、`@supabase/supabase-js`
+
+### 1.3 当前完成度
+
+已完成：
+
+- Supabase 项目配置、数据库 migration、RLS 基础策略
+- 邮箱登录 / 注册
+- LLM 设置保存、模型列表拉取
+- 日志解析 Edge Function 第一版
+- 前端工作台、日志、技能树、周报、设置基础视图
+- API Key 加密保存
+- Vercel 生产部署基础配置
+
+未完成：
+
+- 待确认节点的接受 / 重命名 / 合并 Edge Function 与真实前端操作
+- `analyze-log` JSON Schema 严格校验与完整失败记录
+- `exp_history` 写入、节点总 EXP / 峰值更新
+- 节点详情页与估算时间编辑
+- 真实周报告生成任务
+- 完整浏览器 E2E 验证
 
 ---
 
@@ -801,31 +820,31 @@ src/
 
 ### Phase 2：数据层 + 真实 AI
 
-- [ ] 拆分 `src/App.jsx`
-- [ ] 修复 lint 问题
-- [ ] 补齐运行时依赖声明
-- [ ] 创建 Supabase 项目配置
-- [ ] 建立数据库迁移
-- [ ] 配置 Auth
-- [ ] 实现 LLM 设置保存
-- [ ] 实现模型列表拉取
-- [ ] 实现日志解析 Edge Function
+- [x] 拆分 `src/App.jsx`
+- [x] 修复 lint 问题
+- [x] 补齐运行时依赖声明
+- [x] 创建 Supabase 项目配置
+- [x] 建立数据库迁移
+- [x] 配置 Auth
+- [x] 实现 LLM 设置保存
+- [x] 实现模型列表拉取
+- [x] 实现日志解析 Edge Function
 - [ ] 实现待确认节点流程
-- [ ] 实现主分类 + 标签存储
+- [x] 实现主分类 + 标签存储
 
 ### Phase 3：经验值 + 技能树
 
-- [ ] 实现经验值计算
-- [ ] 实现技能阶段
+- [x] 实现经验值计算
+- [x] 实现技能阶段
 - [ ] 实现衰减任务
-- [ ] 实现技能树视图
+- [x] 实现技能树视图
 - [ ] 实现节点详情页
 - [ ] 实现估算时间编辑
 
 ### Phase 4：报告 + 成就
 
 - [ ] 实现周报告生成
-- [ ] 实现周报告页面
+- [x] 实现周报告页面
 - [ ] 实现休眠检测
 - [ ] 实现成就检测
 - [ ] 实现分类偏好学习
@@ -833,11 +852,11 @@ src/
 ### Phase 5：上线准备
 
 - [ ] RLS 审计
-- [ ] API Key 加密存储
+- [x] API Key 加密存储
 - [ ] PWA 配置
 - [ ] 移动端优化
 - [ ] 性能优化
-- [ ] Vercel 部署
+- [x] Vercel 部署
 - [ ] Supabase 生产环境配置
 
 ---

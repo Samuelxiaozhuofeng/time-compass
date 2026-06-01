@@ -1,10 +1,12 @@
+import { LEGACY_LINE_NODE_MAP } from '../constants/defaultNodes';
+
 function escapeRegExp(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '');
 }
 
-function extractMinutes(text, lineName, defaultMinutes) {
+function extractMinutes(text, nodeName, defaultMinutes) {
   const timePattern = new RegExp(
-    `(${escapeRegExp(lineName)})[^\\d]*(\\d+)\\s*(分钟|min|小时|h)`,
+    `(${escapeRegExp(nodeName)})[^\\d]*(\\d+)\\s*(分钟|min|小时|h)`,
     'i',
   );
   const timeMatch = text.match(timePattern);
@@ -20,34 +22,30 @@ function extractMinutes(text, lineName, defaultMinutes) {
 
 function buildInsight(classified) {
   if (classified.length === 0) {
-    return '没有检测到明确的能力线投入。今天主要是休息、事务还是深度工作难以归类？可以试着描述得更具体一些，比如读了什么、练了什么。';
+    return '没有检测到明确的主分类。今天这条记录更接近工作、学习、生活，还是健康？';
   }
 
-  if (classified.every((item) => item.minutes >= 60)) {
-    return '今天投入比较均衡，多条线都有覆盖。注意长期来看，每个阶段聚焦1-2条主线的效果通常比均匀铺开更好。';
-  }
-
-  const maxLine = classified.reduce((a, b) => (a.minutes > b.minutes ? a : b));
-  const teachingEntry = classified.find((item) => item.lineId === 'teaching');
+  const maxNode = classified.reduce((a, b) => (a.minutes > b.minutes ? a : b));
+  const teachingEntry = classified.find((item) => item.nodeId === 'teaching');
 
   if (teachingEntry && teachingEntry.minutes > 200) {
-    const activeLines = classified
-      .filter((item) => item.lineId !== 'teaching')
-      .map((item) => item.lineName)
+    const activeNodes = classified
+      .filter((item) => item.nodeId !== 'teaching')
+      .map((item) => item.nodeName)
       .join('、');
-    const focusLine = maxLine.lineId === 'teaching' ? activeLines : maxLine.lineName;
+    const focusNode = maxNode.nodeId === 'teaching' ? activeNodes : maxNode.nodeName;
 
-    return `今天教学占据了大量时间（${Math.round(teachingEntry.minutes / 60)}小时+）。教学是你的收入主线，这本身没问题。但注意主动线（${focusLine}）是否在间隙中被挤压——一天6小时教学后，晚上还剩下多少认知资源？`;
+    return `今天教学记录约 ${Math.round(teachingEntry.minutes / 60)} 小时。除教学外，同日出现的节点是：${focusNode || '无'}。`;
   }
 
   if (classified.length >= 3) {
-    return `今天在${classified.map((item) => item.lineName).join('、')}等${classified.length}条线上有投入。${maxLine.lineName}投入最多。回顾一下：这些投入是主动选择的，还是惯性使然？`;
+    return `今天记录覆盖 ${classified.length} 个节点，投入最多的是 ${maxNode.nodeName}。这些节点反映的是同一件事的不同面，还是几段相互独立的时间？`;
   }
 
   return null;
 }
 
-export function mockAnalyze(text, lines) {
+export function mockAnalyze(text) {
   const lower = text.toLowerCase();
   const classified = [];
   const patterns = {
@@ -65,17 +63,24 @@ export function mockAnalyze(text, lines) {
       continue;
     }
 
-    const line = lines.find((item) => item.id === lineId);
-    if (!line) {
+    const node = LEGACY_LINE_NODE_MAP[lineId];
+    if (!node) {
       continue;
     }
 
     classified.push({
       lineId,
-      lineName: line.name,
-      color: line.color,
-      minutes: extractMinutes(text, line.name, defaultMinutes),
-      tags: line.atoms.slice(0, 2),
+      lineName: node.name,
+      nodeId: lineId,
+      nodeName: node.name,
+      nodePath: node.path,
+      nodeStatus: 'active',
+      color: node.color,
+      minutes: extractMinutes(text, node.name, defaultMinutes),
+      minutesEstimationType: 'inferred',
+      quality: 'normal',
+      tags: node.tags.slice(0, 2),
+      confidence: 0.62,
     });
   }
 

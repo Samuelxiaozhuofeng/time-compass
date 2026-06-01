@@ -71,10 +71,6 @@
   gap: 20px;
 }
 
-.dashboard-panel.full {
-  grid-column: 1 / -1;
-}
-
 @media (max-width: 768px) {
   .sidebar {
     display: none;
@@ -88,8 +84,27 @@
     grid-template-columns: 1fr;
   }
 
+  .dashboard-hero,
+  .tree-hero,
+  .tree-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .tree-orbit {
+    width: min(100%, 320px);
+    justify-self: center;
+  }
+
+  .metrics-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .quick-journal {
     flex-direction: column;
+  }
+
+  .quick-journal .btn {
+    width: 100%;
   }
 
   .report-summary {

@@ -2,15 +2,15 @@ import { useCallback, useMemo, useState } from 'react';
 import { AuthView } from './components/auth/AuthView';
 import { Dashboard } from './components/dashboard/Dashboard';
 import { JournalView } from './components/journal/JournalView';
-import { LinesView } from './components/lines/LinesView';
 import { Sidebar } from './components/layout/Sidebar';
 import { ReportView } from './components/reports/ReportView';
 import { SettingsView } from './components/settings/SettingsView';
+import { SkillTreeView } from './components/tree/SkillTreeView';
 import { useAuthSession } from './hooks/useAuthSession';
 import { useJournalAnalysis } from './hooks/useJournalAnalysis';
 import { loadData, saveData } from './services/storage';
 import { isSupabaseConfigured } from './services/supabaseClient';
-import { getTimeStructure, getWeeklyDensity } from './utils/analytics';
+import { getDashboardStats, getTimeStructure } from './utils/treeAnalytics';
 
 export default function App() {
   const [view, setView] = useState('dashboard');
@@ -28,13 +28,13 @@ export default function App() {
     submitJournal(journalText, () => setJournalText(''));
   }, [journalText, submitJournal]);
 
-  const radarData = useMemo(
-    () => getWeeklyDensity(data.lines, data.entries),
-    [data.lines, data.entries],
+  const dashboardStats = useMemo(
+    () => getDashboardStats(data.nodes, data.entries),
+    [data.nodes, data.entries],
   );
   const pieData = useMemo(
-    () => getTimeStructure(data.entries),
-    [data.entries],
+    () => getTimeStructure(data.nodes, data.entries),
+    [data.nodes, data.entries],
   );
 
   if (!sessionReady) {
@@ -51,7 +51,7 @@ export default function App() {
       <main className="main">
         {view === 'dashboard' && (
           <Dashboard
-            radarData={radarData}
+            stats={dashboardStats}
             pieData={pieData}
             journalText={journalText}
             setJournalText={setJournalText}
@@ -72,11 +72,11 @@ export default function App() {
             lastAnalysis={lastAnalysis}
           />
         )}
-        {view === 'lines' && (
-          <LinesView lines={data.lines} />
+        {view === 'tree' && (
+          <SkillTreeView nodes={data.nodes} entries={data.entries} />
         )}
         {view === 'report' && (
-          <ReportView entries={data.entries} lines={data.lines} />
+          <ReportView entries={data.entries} nodes={data.nodes} />
         )}
         {view === 'settings' && (
           <SettingsView />

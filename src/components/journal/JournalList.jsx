@@ -16,15 +16,15 @@ export function JournalList({ entries }) {
             <div className="journal-entry-header">
               <span className="journal-date">{date}</span>
               <span className="journal-count">
-                {entry.analysis?.classified?.length || 0} 条能力线
+                {entry.analysis?.classified?.length || 0} 个节点
               </span>
             </div>
             <div className="journal-preview">{entry.text}</div>
             {entry.analysis?.classified && (
               <div className="classification-tags journal-tags">
                 {entry.analysis.classified.map((classification) => (
-                  <span key={classification.lineId} className="tag">
-                    {classification.lineName} · {classification.minutes}min
+                  <span key={classification.nodeId || classification.lineId} className="tag">
+                    {classification.nodeName || classification.lineName} · {classification.minutes}min
                   </span>
                 ))}
               </div>
