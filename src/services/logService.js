@@ -1,4 +1,5 @@
 import { supabase } from './supabaseClient';
+import { getFunctionErrorMessage } from './functionErrors';
 
 export async function analyzeLog(rawText) {
   if (!supabase) {
@@ -13,7 +14,7 @@ export async function analyzeLog(rawText) {
   });
 
   if (error) {
-    throw new Error(error.message);
+    throw new Error(await getFunctionErrorMessage(error));
   }
 
   return toLocalAnalysis(data.activities || []);

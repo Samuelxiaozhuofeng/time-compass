@@ -140,10 +140,10 @@ async function getCategoryPreferences(supabase: ReturnType<typeof createClient>,
     .limit(20);
 
   if (error) {
-    throw new Error(error.message);
+    throw new Error(`Failed to read category preferences: ${error.message}`);
   }
 
-  return data.map((item) => item.pattern);
+  return (data || []).map((item) => item.pattern);
 }
 
 function normalizeActivities(parsed: unknown) {

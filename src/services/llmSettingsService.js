@@ -1,4 +1,5 @@
 import { supabase } from './supabaseClient';
+import { getFunctionErrorMessage } from './functionErrors';
 
 export async function listLlmModels({ apiBaseUrl, apiKey }) {
   if (!supabase) {
@@ -13,7 +14,7 @@ export async function listLlmModels({ apiBaseUrl, apiKey }) {
   });
 
   if (error) {
-    throw new Error(error.message);
+    throw new Error(await getFunctionErrorMessage(error));
   }
 
   return data.models || [];
@@ -33,7 +34,7 @@ export async function saveLlmSettings({ apiBaseUrl, apiKey, model }) {
   });
 
   if (error) {
-    throw new Error(error.message);
+    throw new Error(await getFunctionErrorMessage(error));
   }
 
   return data;
